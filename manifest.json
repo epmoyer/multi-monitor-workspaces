@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "multi.monitor.workspaces",
+  "name": "Multi Monitor Workspaces",
+  "version": "1.0.0",
+  "author": "eric",
+  "license": "MIT",
+  "description": "Numbered workspaces 1-9 that box the ones on the bar's own monitor and fill the active one",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "Workspaces.qml"
+  },
+  "barWidget": {
+    "displayName": "Multi Monitor Workspaces",
+    "description": "Numbered per-monitor workspace indicators",
+    "category": "Appearance",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}
