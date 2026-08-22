@@ -1,12 +1,14 @@
 # Multi Monitor Workspaces
 
+🔴 Currently under development. It works, but I am still refining it. 🔴
+
 Numbered workspace indicators (1–9) for the [Omarchy](https://omarchy.org/) shell bar, with per-monitor awareness.
 
 ![Preview](preview.png)
 
 ## Behavior
 
-Every workspace 1–9 shows its number. On top of that:
+Every workspace 1–20 shows its number. On top of that:
 
 - **On this bar's monitor** — the number is drawn inside a box.
 - **Active** (the visible workspace on this bar's monitor) — the box is filled and the number is inverted (secondary-on-primary, following bar theming).
