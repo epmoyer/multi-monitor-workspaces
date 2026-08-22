@@ -103,6 +103,9 @@ BarWidget {
           anchors.centerIn: parent
           text: String(cell.modelData)
           color: cell.numberColor
+          // Bold unless the workspace is both empty and not the current one
+          // (i.e. bold whenever it's occupied or active).
+          font.bold: cell.occupied || cell.active
           font.pixelSize: Math.round(cell.boxSide * 0.6)
           font.family: root.bar ? root.bar.fontFamily : Style.font.family
           renderType: Text.NativeRendering
