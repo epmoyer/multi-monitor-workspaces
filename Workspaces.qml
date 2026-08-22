@@ -86,7 +86,7 @@ BarWidget {
           anchors.centerIn: parent
           width: cell.boxSide
           height: cell.boxSide
-          radius: Math.round(cell.boxSide * 0.22)
+          // radius: Math.round(cell.boxSide * 0.22)
           visible: cell.boxed
           // Same outer perimeter whether outlined or filled: the border sits
           // inside the rect bounds, so toggling the fill never shifts the edge.
