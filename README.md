@@ -17,11 +17,13 @@ Every workspace 1–9 shows its number. On top of that:
 
 ```bash
 omarchy plugin add https://github.com/epmoyer/multi-monitor-workspaces.git --enable
+omarchy plugin disable omarchy.workspaces
 ```
 
 ## Remove
 
 ```bash
+omarchy plugin enable omarchy.workspaces
 omarchy plugin remove multi.monitor.workspaces
 ```
 
