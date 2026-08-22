@@ -9,7 +9,7 @@ BarWidget {
   moduleName: "multi.monitor.workspaces"
 
   // Fixed set of workspaces to always display.
-  readonly property var workspaceIds: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  readonly property var workspaceIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
 
   // The bar host injected into `bar` is SHARED across every monitor (see
   // Bar.qml: `target.bar = root`), so it can't tell us which screen we're on.
