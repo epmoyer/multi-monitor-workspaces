@@ -8,8 +8,26 @@ BarWidget {
   id: root
   moduleName: "multi.monitor.workspaces"
 
-  // Fixed set of workspaces to always display.
-  readonly property var workspaceIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  // Always show 1..baseWorkspaces; opportunistically append any workspace in
+  // (baseWorkspaces, maxWorkspaces] that currently exists in Hyprland, so the
+  // high slots only take bar space when the user is actually using them.
+  readonly property int baseWorkspaces: 11
+  readonly property int maxWorkspaces: 20
+  readonly property var workspaceIds: {
+    var ids = []
+    for (var i = 1; i <= root.baseWorkspaces; i++) ids.push(i)
+
+    // Hyprland.workspaces.values is reactive: this re-evaluates as high
+    // workspaces are created/destroyed.
+    var values = Hyprland.workspaces.values
+    var extra = []
+    for (var j = 0; j < values.length; j++) {
+      var id = values[j].id
+      if (id > root.baseWorkspaces && id <= root.maxWorkspaces) extra.push(id)
+    }
+    extra.sort(function (a, b) { return a - b })
+    return ids.concat(extra)
+  }
 
   // The bar host injected into `bar` is SHARED across every monitor (see
   // Bar.qml: `target.bar = root`), so it can't tell us which screen we're on.
