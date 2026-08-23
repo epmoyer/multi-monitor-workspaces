@@ -43,7 +43,8 @@ BarWidget {
   Row {
     id: row
     anchors.centerIn: parent
-    spacing: Style.space(1)
+    //spacing: Style.space(1)
+    spacing: 5
 
     Repeater {
       model: root.workspaceIds
@@ -78,7 +79,7 @@ BarWidget {
 
         readonly property real boxSide: Math.round(root.barSize * 0.7)
 
-        width: root.barSize
+        width: cell.boxSide
         height: root.barSize
 
         Rectangle {
@@ -100,7 +101,9 @@ BarWidget {
         }
 
         Text {
-          anchors.centerIn: parent
+          anchors.fill: parent
+          horizontalAlignment: Text.AlignHCenter
+          verticalAlignment: Text.AlignVCenter
           text: String(cell.modelData)
           color: cell.numberColor
           // Bold unless the workspace is both empty and not the current one
